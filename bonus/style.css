@@ -1,0 +1,123 @@
+:root {
+  --ink: #141414;
+  --sub: #4a4a46;
+  --line: #d8d8d2;
+  --mist: #f1f1ed;
+  --amber: #e59a00;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  color: var(--ink);
+  background: #fff;
+  font-family: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+.header {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 84px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo img { display: block; }
+.menu { display: flex; gap: 12px; margin-right: -10px; }
+.menu a { padding: 14px 10px; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.menu a:hover { text-decoration: underline 3px var(--amber); text-underline-offset: 8px; }
+
+.hero {
+  position: relative;
+  max-width: 1440px;
+  height: 810px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* 바닥 그림의 왼쪽 경계를 흐리는 후가공 */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 46.4%;
+  bottom: 0;
+  width: 8.4%;
+  height: 155px;
+  background: linear-gradient(90deg, #fff, #fff0);
+}
+
+.intro { position: absolute; z-index: 2; left: 80px; top: 232px; }
+h1 { font-size: 54px; font-weight: 800; line-height: 1.24; letter-spacing: -0.03em; }
+.intro p { margin-top: 24px; color: var(--sub); font-size: 18px; line-height: 1.62; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.button {
+  padding: 16px 24px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.button.primary { border-color: var(--amber); background: var(--amber); }
+.button:hover { border-color: var(--ink); }
+
+.chat {
+  position: absolute;
+  z-index: 2;
+  left: 1070px;
+  top: 150px;
+  width: 316px;
+  padding: 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.chat h2 { font-size: 16px; line-height: 25px; }
+.question {
+  margin: 12px 0 12px 28px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  color: #fff;
+  background: var(--ink);
+}
+.answer { padding: 14px; border-radius: 14px; background: var(--mist); }
+.answer h3 { font-size: 14px; }
+.answer ol { padding: 0; list-style-position: inside; }
+.answer li { margin-top: 7px; }
+.source { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); color: var(--sub); }
+.note { margin-top: 12px; color: var(--sub); }
+
+/* 좁은 화면: 소개, 대화창, 그림을 차례로 쌓는다 */
+@media (max-width: 1399px) {
+  .header { position: static; padding: 0 clamp(20px, 5vw, 80px); }
+  .hero { height: auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding: 48px clamp(20px, 5vw, 80px) 0; }
+  .hero::before { display: none; }
+  .intro, .chat { position: static; }
+  .intro { flex: 1 1 420px; }
+  .scene { position: static; order: 3; width: 100%; height: auto; aspect-ratio: 1; object-position: 88% 50%; }
+}
+@media (max-width: 640px) {
+  .header { height: auto; padding-top: 16px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .menu { width: calc(100% + 20px); margin: 0 -10px; justify-content: space-between; gap: 0; }
+  .menu a { font-size: 15px; }
+  .hero { padding-top: 32px; gap: 32px; }
+  .intro { flex-basis: 100%; }
+  h1 { font-size: clamp(32px, 9.6vw, 44px); }
+  .intro p { font-size: 17px; }
+  .chat { width: 100%; }
+}
